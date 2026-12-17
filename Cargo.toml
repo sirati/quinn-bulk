@@ -1,0 +1,36 @@
+[workspace]
+resolver = "3"
+members = ["crates/oxbulk-core", "crates/quinn-bulk", "crates/quinn-flaky"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/sirati/quinn-bulk"
+homepage = "https://github.com/sirati/quinn-bulk"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+oxbulk-core = { version = "0.1.0", path = "crates/oxbulk-core", default-features = false }
+bytes = "1.10"
+socket2 = { version = "0.6", features = ["all"] }
+quinn = { version = "0.11.12", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs", "bloom"] }
+quinn-proto = { version = "0.11.19", default-features = false, features = ["rustls-aws-lc-rs", "bloom"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
+rustls-pki-types = "1"
+rcgen = "0.14"
+blake3 = "1.8"
+chacha20poly1305 = "0.10"
+rand = "0.9"
+zeroize = { version = "1.8", features = ["derive"] }
+zstd = { version = "0.13", default-features = false, features = ["arrays", "legacy", "zdict_builder"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tracing = "0.1"
+tokio = { version = "1.50", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time", "fs"] }

@@ -1,0 +1,32 @@
+[package]
+name = "quinn-flaky"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["quic", "quinn", "udp", "redundancy", "networking"]
+categories = ["network-programming", "asynchronous"]
+description = "Adaptive packet-loss detection and redundant UDP/QUIC transmission for Quinn"
+
+[lints]
+workspace = true
+
+[features]
+default = ["runtime"]
+runtime = ["dep:tokio", "dep:quinn", "dep:rustls", "dep:socket2", "dep:tracing"]
+serde = ["dep:serde"]
+
+[dependencies]
+tokio = { workspace = true, optional = true }
+quinn = { workspace = true, optional = true }
+rustls = { workspace = true, optional = true }
+socket2 = { workspace = true, optional = true }
+tracing = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+rcgen.workspace = true
+rustls-pki-types.workspace = true

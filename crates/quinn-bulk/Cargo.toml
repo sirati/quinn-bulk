@@ -1,0 +1,38 @@
+[package]
+name = "quinn-bulk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["quic", "quinn", "bulk-transfer", "fec", "networking"]
+categories = ["network-programming", "asynchronous"]
+description = "Standalone loss-resilient high-BDP bulk file transfer driver and BBRv2-style congestion controller for quinn"
+
+[lints]
+workspace = true
+
+[features]
+default = ["zstd"]
+zstd = ["oxbulk-core/zstd"]
+
+[dependencies]
+oxbulk-core.workspace = true
+quinn.workspace = true
+quinn-proto.workspace = true
+bytes.workspace = true
+tokio.workspace = true
+blake3 = { workspace = true, features = ["zeroize"] }
+zeroize.workspace = true
+chacha20poly1305.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tempfile = "3.27"
+
+[dev-dependencies]
+rcgen.workspace = true
+rustls.workspace = true
+rustls-pki-types.workspace = true
+rand.workspace = true

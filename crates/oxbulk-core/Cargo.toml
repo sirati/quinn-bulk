@@ -1,0 +1,25 @@
+[package]
+name = "oxbulk-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["quic", "bulk-transfer", "fec", "networking", "sans-io"]
+categories = ["network-programming"]
+description = "Pure sans-IO adaptive bulk file transfer state machine, BBRv2-style loss-tolerant pacer, and pure-safe GF(2^8) reactive MDS codec"
+
+[lints]
+workspace = true
+
+[features]
+default = ["zstd"]
+zstd = ["dep:zstd"]
+
+[dependencies]
+bytes.workspace = true
+blake3.workspace = true
+thiserror.workspace = true
+zstd = { workspace = true, optional = true }
